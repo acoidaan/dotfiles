@@ -22,7 +22,7 @@ case "$selected" in
         systemctl suspend
         ;;
     "$LOGOUT")
-        hyprctl dispatch exit
+        hyprctl dispatch 'hl.dsp.exit()'
         ;;
     "$REBOOT")
         systemctl reboot

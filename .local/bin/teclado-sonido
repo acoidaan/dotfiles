@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Activa o desactiva el sonido de teclado mecánico (wayvibes)
+
+PACK="creamy-generic"   # carpetas en ~/.local/share/wayvibes/soundpacks
+VOLUMEN=1                   # de 0 a 10
+
+PACK_DIR="$HOME/.local/share/wayvibes/soundpacks/$PACK"
+DEVICE="$(sed -n 's/^PATH://p' "$HOME/.config/wayvibes/input_device" 2>/dev/null)"
+
+avisar() { echo "$1"; notify-send -t 2000 "Teclado" "$1"; }
+
+if pkill -u "$UID" -x wayvibes; then
+  avisar "Sonido desactivado"
+  exit 0
+fi
+
+command -v wayvibes >/dev/null || { avisar "wayvibes no está instalado"; exit 1; }
+[ -f "$PACK_DIR/config.json" ] || { avisar "No existe el pack $PACK"; exit 1; }
+[ -e "$DEVICE" ] || { avisar "No se encuentra el teclado (¿está conectado por cable?)"; exit 1; }
+[ -r "$DEVICE" ] || { avisar "Sin permiso para leer el teclado: falta el grupo input o reiniciar sesión"; exit 1; }
+
+wayvibes "$PACK_DIR" -v "$VOLUMEN" --background
+sleep 0.5
+if pgrep -u "$UID" -x wayvibes >/dev/null; then
+  avisar "Sonido activado ($PACK)"
+else
+  avisar "wayvibes no ha podido arrancar"
+  exit 1
+fi

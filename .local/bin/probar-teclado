@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Prueba packs de sonido uno a uno y guarda el que elijas
+# Uso: probar-teclado [pack...]
+
+DIR="$HOME/.local/share/wayvibes/soundpacks"
+SCRIPT="$HOME/.local/bin/teclado-sonido"
+PACKS=("$@")
+[ $# -eq 0 ] && PACKS=(creamy-generic tealios-v2 gateron-black-ink topre-nivelado nk-cream-nivelado holy-panda)
+
+PID=""
+ACTIVO=0
+parar() { [ -n "$PID" ] && kill "$PID" 2>/dev/null && wait "$PID" 2>/dev/null; PID=""; }
+salir() { parar; [ "$ACTIVO" = 1 ] && "$SCRIPT"; exit 0; }
+trap salir INT TERM
+
+pkill -u "$UID" -x wayvibes && ACTIVO=1
+
+echo "Escribe lo que quieras para oírlo."
+echo "Enter = siguiente · s + Enter = quedarme con este · Ctrl+C = salir sin cambiar"
+while true; do
+  for p in "${PACKS[@]}"; do
+    [ -f "$DIR/$p/config.json" ] || { echo "No existe: $p"; exit 1; }
+    wayvibes "$DIR/$p" -v 1 >/dev/null 2>&1 </dev/null &
+    PID=$!
+    echo
+    read -r -p "[$p] > " texto || salir
+    parar
+    if [ "$texto" = "s" ]; then
+      sed -i --follow-symlinks "s|^PACK=\"[^\"]*\"|PACK=\"$p\"|" "$SCRIPT"
+      "$SCRIPT"
+      exit 0
+    fi
+  done
+done

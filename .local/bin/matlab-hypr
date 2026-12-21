@@ -1,0 +1,11 @@
+#!/bin/bash
+
+hyprctl eval 'hl.config({input = {kb_variant = "nodeadkeys"}})' >/dev/null
+
+cleanup() {
+    hyprctl eval 'hl.config({input = {kb_variant = ""}})' >/dev/null
+}
+
+trap cleanup EXIT INT TERM
+
+/home/acoidan/MATLAB/R2025a/bin/matlab "$@"

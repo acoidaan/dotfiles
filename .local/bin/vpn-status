@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+if nmcli -t -f NAME connection show --active | grep -Fxq "es-51.protonvpn.tcp"; then
+    echo "VPN: ON"
+    curl -s https://ipinfo.io/ip
+    echo
+else
+    echo "VPN: OFF"
+fi

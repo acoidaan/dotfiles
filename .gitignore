@@ -4,3 +4,4 @@
 *.swp
 *.tmp
 .DS_Store
+*.bak-*

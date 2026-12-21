@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+VPN="es-51.protonvpn.tcp"
+
+if nmcli -t -f NAME,TYPE connection show --active | grep -Fxq "$VPN:vpn"; then
+    echo "Desconectando Proton VPN..."
+    nmcli connection down "$VPN"
+else
+    echo "Conectando Proton VPN..."
+    nmcli connection up "$VPN"
+fi

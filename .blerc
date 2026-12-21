@@ -1,0 +1,12 @@
+# Colores al escribir comandos (ble.sh)
+# Comandos válidos: rosa
+ble-face -s command_file        fg=#ff5fd7,bold
+ble-face -s command_builtin     fg=#ff5fd7,bold
+ble-face -s command_builtin_dot fg=#ff5fd7,bold
+ble-face -s command_alias       fg=#ff5fd7,bold
+ble-face -s command_function    fg=#ff5fd7,bold
+ble-face -s command_keyword     fg=#ff87d7
+# Comandos que no existen o errores: rojo
+ble-face -s syntax_error        fg=#ff5555,bold
+# Sugerencias del historial: gris, sin fondo (se aceptan con la flecha derecha)
+ble-face -s auto_complete       fg=242

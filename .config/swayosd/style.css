@@ -1,0 +1,31 @@
+window {
+    background: rgba(12, 12, 12, 0.94);
+    border: 1px solid #f28fb8;
+    border-radius: 14px;
+}
+
+#container {
+    margin: 10px;
+}
+
+image,
+label {
+    color: #fff6d6;
+}
+
+progressbar {
+    min-height: 8px;
+    border-radius: 10px;
+}
+
+progressbar trough {
+    min-height: 8px;
+    background: #292929;
+    border-radius: 10px;
+}
+
+progressbar progress {
+    min-height: 8px;
+    background: #f28fb8;
+    border-radius: 10px;
+}
